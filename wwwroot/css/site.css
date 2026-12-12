@@ -1,31 +1,311 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+/* Kolory i ogólny styl ciemnego motywu */
+:root {
+  color-scheme: dark;
 }
 
 body {
-  margin-bottom: 60px;
+  background-color: #0f1117;
+  color: #e6e8ef;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.tekst-stonowany {
+  color: #9aa3b2;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Górny pasek nawigacji */
+.custom-navbar {
+  background-color: #161922;
+  border-bottom: 1px solid #262b38;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.custom-navbar .navbar-brand {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.custom-navbar .nav-link {
+  color: #cbd2df;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.custom-navbar .nav-link:hover {
+  background-color: #232838;
+  color: #ffffff;
+}
+
+.navbar-toggler {
+  border-color: #303647;
+}
+
+/* Nagłówek sekcji i główne panele */
+.naglowek-sekcji {
+  margin-bottom: 1.5rem;
+}
+
+.panel-ciemny {
+  background-color: #181b24;
+  border: 1px solid #2a2f3d;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.panel-formularz {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Karty usług i statystyk */
+.karta-ciemna {
+  background-color: #181b24;
+  border: 1px solid #2a2f3d;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.karta-ciemna:hover {
+  border-color: #464e66;
+}
+
+.wartosc-statystyki {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/* Uniwersalna tabela danych */
+.tabela-ciemna {
+  --bs-table-bg: transparent;
+  --bs-table-color: #e6e8ef;
+  --bs-table-border-color: #2a2f3d;
+  margin-bottom: 0;
+}
+
+.tabela-ciemna thead th {
+  color: #9aa3b2;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #343b4d;
+}
+
+.tabela-ciemna tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+}
+
+.tabela-ciemna tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.tabela-ciemna tbody tr:hover {
+  background-color: #202433;
+}
+
+/* Formularze */
+.form-label {
+  color: #d6dce8;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-control,
+.form-select {
+  background-color: #11141c;
+  border: 1px solid #303647;
+  color: #e6e8ef;
+  padding: 0.6rem 0.85rem;
+}
+
+.form-control::placeholder {
+  color: #6b7485;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #11141c;
+  border-color: #6366f1;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.form-check-input {
+  background-color: #11141c;
+  border-color: #40485e;
+}
+
+.form-check-input:checked {
+  background-color: #6366f1;
+  border-color: #6366f1;
+}
+
+.text-danger {
+  color: #f28b94 !important;
+  font-size: 0.85rem;
+}
+
+/* Przyciski i efekty :hover */
+.btn-akcent {
+  background-color: #6366f1;
+  border: 1px solid #6366f1;
+  color: #ffffff;
+  padding: 0.55rem 1.15rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-akcent:hover {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-edytuj {
+  background-color: transparent;
+  border: 1px solid #4b5568;
+  color: #d6dce8;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-edytuj:hover {
+  background-color: #2a3142;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.btn-zatwierdz {
+  background-color: transparent;
+  border: 1px solid #2a6f4e;
+  color: #7ee2b0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-zatwierdz:hover {
+  background-color: #198754;
+  border-color: #198754;
+  color: #ffffff;
+}
+
+.btn-usun {
+  background-color: transparent;
+  border: 1px solid #7f2d36;
+  color: #f28b94;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-usun:hover {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: #ffffff;
+}
+
+.btn-anuluj {
+  background-color: #252a38;
+  border: 1px solid #353c4f;
+  color: #d6dce8;
+  padding: 0.55rem 1.15rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-anuluj:hover {
+  background-color: #32394c;
+  color: #ffffff;
+}
+
+.akcje-wiersza {
+  display: inline-flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Statusy rezerwacji i rola */
+.badge-status {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-oczekujaca {
+  background-color: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.badge-zatwierdzona {
+  background-color: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.badge-odrzucona,
+.badge-anulowana {
+  background-color: rgba(239, 68, 68, 0.16);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.badge-rola {
+  background-color: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* Alerty TempData */
+.alert-ciemny-sukces {
+  background-color: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+  border-radius: 0.6rem;
+}
+
+.alert-ciemny-blad {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  border-radius: 0.6rem;
+}
+
+/* Stopka */
+.stopka-strony {
+  border-top: 1px solid #262b38;
+  background-color: #13161e;
+  color: #8b95a5;
+  padding: 1rem 0;
+}
+
+/* Dopasowanie do mniejszych ekranów (telefony) */
+@media (max-width: 768px) {
+  .panel-ciemny {
+    padding: 1rem;
+  }
+
+  .tabela-ciemna thead th,
+  .tabela-ciemna tbody td {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.9rem;
+  }
 }

@@ -1,0 +1,60 @@
+@model SalonFryzjerski.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Rejestracja";
+}
+
+<section class="panel-ciemny panel-formularz mt-3">
+    <h1 class="h3 mb-1">Utwórz konto</h1>
+    <p class="tekst-stonowany mb-4">Zarejestruj się, aby móc rezerwować terminy online.</p>
+
+    <form asp-action="Register" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-ciemny-blad py-2 mb-3"></div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label asp-for="FirstName" class="form-label"></label>
+                <input asp-for="FirstName" class="form-control" placeholder="np. Anna" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="LastName" class="form-label"></label>
+                <input asp-for="LastName" class="form-control" placeholder="np. Nowak" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" placeholder="np. anna.nowak@email.pl" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" placeholder="Min. 6 znaków i 1 cyfra" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="ConfirmPassword" class="form-label"></label>
+            <input asp-for="ConfirmPassword" class="form-control" placeholder="Powtórz hasło" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <button type="submit" class="btn btn-akcent">Zarejestuj się</button>
+            <a asp-asp-controller="Home" asp-action="Index" class="btn btn-anuluj">Anuluj</a>
+        </div>
+    </form>
+
+    <hr class="border-secondary opacity-25 my-4" />
+    <p class="tekst-stonowany small mb-0">
+        Masz już konto?
+        <a asp-action="Login" class="text-decoration-none" style="color: #818cf8;">Zaloguj się</a>
+    </p>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,8 +1,70 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model List<SalonFryzjerski.Models.Service>
+
+@{
+    ViewData["Title"] = "Oferta usług";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Oferta salonu fryzjerskiego</h1>
+        <p class="tekst-stonowany mb-0">
+            Wybierz usługę i zarezerwuj dogodny termin online. Dostępnych usług: <strong class="text-white">@Model.Count</strong>
+        </p>
+    </div>
+
+    <div>
+        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+        {
+            <a asp-controller="Reservations" asp-action="Create" class="btn btn-akcent">+ Umów wizytę</a>
+        }
+        else if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-akcent">Zaloguj się, aby zarezerwować</a>
+        }
+    </div>
+</section>
+
+@if (!Model.Any())
+{
+    <section class="panel-ciemny text-center py-5">
+        <p class="tekst-stonowany mb-0">Aktualnie brak dostępnych usług w ofercie.</p>
+    </section>
+}
+else
+{
+    <section class="row g-3">
+        @foreach (var service in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <article class="karta-ciemna h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <h2 class="h5 mb-0 text-white">@service.Name</h2>
+                        <span class="fw-semibold text-nowrap" style="color: #818cf8;">
+                            @service.Price.ToString("0.00") zł
+                        </span>
+                    </div>
+
+                    <p class="tekst-stonowany small mb-3 flex-grow-1">@service.Description</p>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+                        <span class="tekst-stonowany small">Czas: @service.DurationMinutes min</span>
+
+                        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Reservations" asp-action="Create" asp-route-serviceId="@service.Id"
+                                class="btn btn-edytuj btn-sm">
+                                Zarezerwuj
+                            </a>
+                        }
+                        else if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-edytuj btn-sm">
+                                Zaloguj się
+                            </a>
+                        }
+                    </div>
+                </article>
+            </div>
+        }
+    </section>
+}
