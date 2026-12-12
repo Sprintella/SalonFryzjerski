@@ -1,0 +1,60 @@
+@model List<SalonFryzjerski.Models.Service>
+
+@{
+    ViewData["Title"] = "Zarządzanie usługami";
+}
+
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Zarządzanie usługami</h1>
+        <p class="tekst-stonowany mb-0">Liczba usług w ofercie: <strong class="text-white">@Model.Count</strong></p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-akcent">+ Dodaj nową usługę</a>
+</section>
+
+<section class="panel-ciemny">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-4">
+            <p class="tekst-stonowany mb-3">Brak usług w bazie. Dodaj pierwszą usługę, aby klienci mogli rezerwować wizyty.</p>
+            <a asp-action="Create" class="btn btn-akcent">Dodaj pierwszą usługę</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-reponsive">
+            <table class="table tabela-ciemna">
+                <thead>
+                    <tr>
+                        <th>Nazwa</th>
+                        <th>Opis</th>
+                        <th>Czas</th>
+                        <th>Cena</th>
+                        <th class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var service in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold text-white">@service.Name</td>
+                            <td class="tekst-stonowany small">@service.Description</td>
+                            <td class="text-nowrap">@service.DurationMinutes min</td>
+                            <td class="text-nowrap fw-semibold">@service.Price.ToString("0.00") zł</td>
+                            <td class="text-end">
+                                <div class="akcje-wiersza">
+                                    <a asp-action="Edit" asp-route-id="@service.Id" class="btn btn-edytuj btn-sm">Edytuj</a>
+                                    <form asp-action="Delete" asp-route-id="@service.Id" method="post" class="d-inline"
+                                            data-confirm="Czy na pewno chcesz usunąć usługę '@service.Name'?">
+                                        <button type="submit" class="btn btn-usun btn-sm">Usuń</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

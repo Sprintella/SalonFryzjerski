@@ -1,0 +1,77 @@
+@using System.Data
+@model List<SalonFryzjerski.Models.TimeSlot>
+
+@{
+    ViewData["Title"] = "Zarządzanie terminami";
+    var now = DateTime.Now;
+}
+
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Grafik terminów</h1>
+        <p class="tekst-stanowy mb-0">
+            Wszystkich terminów: <strong class="text-white">@Model.Count</strong>
+            &bull; Wolnych przyszłych: <strong class="text-white">@Model.Count(t => t.IsAvailable && t.StartTime > now)</strong>
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-akcent">+ Dodaj nowy termin</a>
+</section>
+
+<section class="panel-ciemny">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-4">
+            <p class="tekst-stonowany mb-3">Brak terminów w grafiku. Dodaj pierwsze dostępne godziny wizyt.</p>
+            <a asp-action="Create" class="btn btn-akcent">Dodaj pierwszy termin</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-reponsive">
+            <table class="table tabela-ciemna">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Godzina</th>
+                        <th>Dostępność</th>
+                        <th class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var slot in Model)
+                    {
+                        var isPast = slot.StartTime <= now;
+                        <tr>
+                            <td class="fw-semibold text-white">@slot.StartTime.ToString("dd.MM.yyyy (dddd)")</td>
+                            <td>@slot.StartTime.ToString("HH:mm")</td>
+                            <td>
+                                @if (isPast)
+                                {
+                                    <span class="badge-status badge-anulowana">Miniony</span>
+                                }
+                                else if (slot.IsAvailable)
+                                {
+                                    <span class="badge-status badge-zatwierdzona">Wolny</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-oczekujaca">Zajęty / Niedostępny</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="akcje-wiersza">
+                                    <a asp-action="Edit" asp-route-id="@slot.Id" class="btn btn-edytuj btn-sm">Edytuj</a>
+                                    <form asp-action="Delete" asp-route-id="@slot.Id" method="post" class="d-inline"
+                                            data-confirm="Czy na pewno chcesz usunąć termin @slot.StartTime.ToString("dd.MM.yyyy HH:mm")?">
+                                        <button type="submit" class="btn btn-usun btn-sm">Usuń</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

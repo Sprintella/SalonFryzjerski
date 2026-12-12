@@ -1,0 +1,97 @@
+@model SalonFryzjerski.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Panel Administratora";
+}
+
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Panel administratora</h1>
+        <p class="tekst-stonowany mb-0">Podsumowanie aktywności salonu i szybkie akcje.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="AdminServices" asp-action="Create" class="btn btn-akcent">+ Dodaj usługę</a>
+        <a asp-controller="AdminTimeSlots" asp-action="Create" class="btn btn-anuluj">+ Dodaj termin</a>
+    </div>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="karta-ciemna h-100">
+            <div class="tekst-stonowany small mb-1">Aktywne rezerwacje</div>
+            <div class="wartosc-statystyki">@Model.ActiveReservations</div>
+            <div class="tekst-stonowany small mt-1">Zatwierdzone: @Model.ApprovedReservations</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="karta-ciemna h-100">
+            <div class="tekst-stonowany small mb-1">Oczekujące na decyzję</div>
+            <div class="wartosc-statystyki" style="color: #fbbf24;">@Model.PendingReservations</div>
+            <div class="tekst-stonowany small mt-1">Wymagają zatwierdzenia</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="karta-ciemna h-100">
+            <div class="tekst-stonowany small mb-1">Usługi w ofercie</div>
+            <div class="wartosc-statystyki">@Model.TotalServices</div>
+            <a asp-controller="AdminServices" asp-action="Index" class="small text-decoration-none" style="color: #818cf8;">
+                Zarządzaj usługami &rarr;
+            </a>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="karta-ciemna h-100">
+            <div class="tekst-stonowany small mb-1">Wolne przyszłe terminy</div>
+            <div class="wartosc-statystyki" style="color: #4ade80;">@Model.AvailableTimeSlots</div>
+            <a asp-controller="AdminTimeSlots" asp-action="Index" class="small text-decoration-none" style="color: #818cf8;">
+                Zarządzaj grafikiem &rarr;
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="panel-ciemny">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Ostatnie rezerwacje</h2>
+        <a asp-controller="AdminReservations" asp-action="Index" class="btn btn-edytuj btn-sm">Zobacz wszystkie</a>
+    </div>
+
+    @if (!Model.RecentReservations.Any())
+    {
+        <p class="tekst-stonowany text-center py-4 mb-0">
+            Brak rezerwacji w systemie. Pojawią się tutaj, gdy klienci umówią pierwsze wizyty.
+        </p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tabela-ciemna">
+                <thead>
+                    <tr>
+                        <th>Klient</th>
+                        <th>Usługa</th>
+                        <th>Data wizyty</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.RecentReservations)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@(item.User?.FullName ?? "-")</td>
+                            <td>@(item.Service?.Name ?? "-")</td>
+                            <td>@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <partial name="_StatusBadgePartial" model="item.Status" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

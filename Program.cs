@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SalonFryzjerski.Data;
@@ -32,6 +33,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+
+var polishCulture = new CultureInfo("pl-PL");
+polishCulture.NumberFormat.NumberDecimalSeparator = ".";
+CultureInfo.DefaultThreadCurrentCulture = polishCulture;
+CultureInfo.DefaultThreadCurrentUICulture = polishCulture;
 
 if (!app.Environment.IsDevelopment())
 {

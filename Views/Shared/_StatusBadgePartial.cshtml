@@ -1,0 +1,15 @@
+@model string
+@using SalonFryzjerski.Models
+
+@{
+    var cssClass = Model switch
+    {
+        ReservationStatus.Pending => "badge-oczekujaca",
+        ReservationStatus.Approved => "badge-zatwierdzona",
+        ReservationStatus.Rejected => "badge-odrzucona",
+        ReservationStatus.Cancelled => "badge-anulowana",
+        _ => "badge-oczekujaca"
+    };
+}
+
+<span class="badge-status @cssClass">@ReservationStatus.ToPolish(Model)</span>
