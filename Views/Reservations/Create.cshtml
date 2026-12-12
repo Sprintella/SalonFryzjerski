@@ -1,0 +1,73 @@
+@model SalonFryzjerski.ViewModels.ReservationFormViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Umów wizytę";
+    bool canBook = Model.AvailableServices.Any() && Model.AvailableTimeSlots.Any();
+}
+
+<section class="panel-ciemny panel-formularz mt-2">
+    <h1 class="h3 mb-1">Umów wizytę</h1>
+    <p class="tekst-stonowany mb-4">Wybierz usługę oraz dogodny wolny termin z grafiku salonu.</p>
+
+    @if (!canBook)
+    {
+        <div class="alert alert-ciemny-blad mb-4">
+            Aktualnie brak dostępnych usług lub wolnych terminów do rezerwacji. Spróbuj ponownie później.
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-anuluj">Wróć do oferty</a>
+    }
+    else
+    {
+        <form asp-action="Create" method="post" id="reservationForm">
+            <div asp-validation-summary="ModelOnly" class="alert alert-ciemny-blad py-2 mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ServiceId" class="form-label"></label>
+                <select asp-for="ServiceId" class="form-select" id="serviceSelect">
+                    <option value="">-- Wybierz usługę --</option>
+                    @foreach (var service in Model.AvailableServices)
+                    {
+                        <option value="@service.Id"
+                                data-price="@service.Price.ToString("0.00", CultureInfo.InvariantCulture)"
+                                data-duration="@service.DurationMinutes"
+                                data-description="@service.Description">
+                            @service.Name (@service.Price.ToString("0.00") zł &bull; @service.DurationMinutes min)
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="ServiceId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TimeSlotId" class="form-label"></label>
+                <select asp-for="TimeSlotId" class="form-select" id="timeSlotSelect">
+                    <option value="">-- Wybierz wolny termin --</option>
+                    @foreach (var slot in Model.AvailableTimeSlots)
+                    {
+                        <option value="@slot.Id" data-date="@slot.StartTime.ToString("yyyy-MM-dd")">
+                            @slot.StartTime.ToString("dd.MM.yyyy (dddd) - HH:mm")
+                        </option>
+                    }
+                </select>
+                <span asp-validation-for="TimeSlotId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Notes" class="form-label"></label>
+                <textarea asp-for="Notes" rows="3" class="form-control" id="notesInput"
+                        placeholder="np. preferowana długość, rodzaj włosów..."></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-akcent">Zarezerwuj wizytę</button>
+                <a asp-action="Index" class="btn btn-anuluj">Anuluj</a>
+            </div>
+        </form>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

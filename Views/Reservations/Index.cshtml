@@ -1,0 +1,86 @@
+@model List<SalonFryzjerski.Models.Reservation>
+@using SalonFryzjerski.Models
+
+@{
+    ViewData["Title"] = "Moje rezerwacje";
+    var now = DateTime.Now;
+}
+
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Moje rezerwacje</h1>
+        <p class="tekst-stonowany mb-0">
+            Wszystkie wizyty: <strong class="text-white">@Model.Count</strong>
+            &bull; Aktywne: <strong class="text-white">@Model.Count(r => r.Status == ReservationStatus.Pending || r.Status == ReservationStatus.Approved)</strong>
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-akcent">+ Umów nową wizytę</a>
+</section>
+
+<section class="panel-ciemny">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-4">
+            <p class="tekst-stonowany mb-3">Nie masz jeszcze żadnych zarezerwowanych wizyt.</p>
+            <a asp-action="Create" class="btn btn-akcent">Umów pierwszą wizytę</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tabela-ciemna">
+                <thead>
+                    <tr>
+                        <th>Usługa</th>
+                        <th>Termin wizyty</th>
+                        <th>Cena</th>
+                        <th>Status</th>
+                        <th>Uwagi</th>
+                        <th class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var isActive = item.Status == ReservationStatus.Pending || item.Status == ReservationStatus.Approved;
+                        var canEdit = isActive && item.Date > now;
+
+                        <tr>
+                            <td class="fw-semibold text-white">@(item.Service?.Name ?? "-")</td>
+                            <td class="text-nowrap">@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="text-nowrap">@((item.Service?.Price ?? 0).ToString("0.00")) zł</td>
+                            <td>
+                                <partial name="_StatusBadgePartial" model="item.Status" />
+                            </td>
+                            <td class="tekst-stonowany small">@(string.IsNullOrWhiteSpace(item.Notes) ? "-" : item.Notes)</td>
+                            <td class="text-end">
+                                <div class="akcje-wiersza">
+                                    @if (canEdit)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-edytuj btn-sm">Edytuj</a>
+                                    }
+
+                                    @if (isActive)
+                                    {
+                                        <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                data-confirm="Czy na pewno chcesz anulować wizytę z dnia @item.Date.ToString("dd.MM.yyyy HH:mm")?">
+                                            <button type="submit" class="btn btn-usun btn-sm">Anuluj</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                data-confirm="Czy usunąć tę rezerwację z Twojej historii?">
+                                            <button type="submit" class="btn btn-usun btn-sm">Usuń</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
