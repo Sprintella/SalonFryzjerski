@@ -309,3 +309,36 @@ body {
     font-size: 0.9rem;
   }
 }
+
+/* Filtry statusów i podgląd usługi */
+.filtr-link {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.88rem;
+  color: #cbd2df;
+  background-color: #181b24;
+  border: 1px solid #2a2f3d;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.filtr-link:hover {
+  background-color: #232838;
+  border-color: #464e66;
+  color: #ffffff;
+}
+
+.filtr-link.aktywny {
+  background-color: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.podsumowanie-uslugi {
+  background-color: #12151e;
+  border: 1px solid #2d3345;
+  border-left: 3px solid #6366f1;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+}

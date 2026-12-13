@@ -1,0 +1,111 @@
+@model List<SalonFryzjerski.Models.Reservation>
+@using SalonFryzjerski.Models
+
+@{
+    ViewData["Title"] = "Zarządzanie rezerwacjami";
+    var selectedStatus = ViewBag.SelectedStatus as string ?? "";
+}
+
+<section class="naglowek-sekcji d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+        <h1 class="h2 mb-1">Rezerwacje klientów</h1>
+        <p class="tekst-stonowany mb-0">
+            Wyświetlane rezerwacje: <strong class="text-white" id="visibleReservationsCount">@Model.Count</strong>
+        </p>
+    </div>
+
+    <div class="w-100" style="max-width: 200px;">
+        <input type="search" id="reservationSearch" class="form-control form-control-sm"
+                placeholder="Szukaj klienta lub usługi..." aria-label="Szukaj rezerwacji" />
+    </div>
+</section>
+
+<section class="d-flex flex-wrap gap-2 mb-3">
+    <a asp-action="Index" class="filtr-link @(selectedStatus == "" ? "aktywny" : "")">Wszystkie</a>
+    <a asp-action="Index" asp-route-status="@ReservationStatus.Pending"
+        class="filtr-link @(selectedStatus == ReservationStatus.Pending ? "aktywny" : "")">Oczekujące</a>
+    <a asp-action="Index" asp-route-status="@ReservationStatus.Approved"
+        class="filtr-link @(selectedStatus == ReservationStatus.Approved ? "aktywny" : "")">Zatwierdzone</a>
+    <a asp-action="Index" asp-route-status="@ReservationStatus.Rejected"
+        class="filtr-link @(selectedStatus == ReservationStatus.Rejected ? "aktywny" : "")">Odrzucone</a>
+    <a asp-action="Index" asp-route-status="@ReservationStatus.Cancelled"
+        class="filtr-link @(selectedStatus == ReservationStatus.Cancelled ? "aktywny" : "")">Anulowane</a>
+</section>
+
+<section class="panel-ciemny">
+    @if (!Model.Any())
+    {
+        <p class="tekst-stonowany text-center py-4 mb-0">
+            Brak rezerwacji spełniających wybrane kryteria.
+        </p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table tabela-ciemna" id="adminReservationsTable">
+                <thead>
+                    <tr>
+                        <th>Klient</th>
+                        <th>Usługa</th>
+                        <th>Termin</th>
+                        <th>Status</th>
+                        <th>Uwagi</th>
+                        <th class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var isPending = item.Status == ReservationStatus.Pending;
+                        var isApproved = item.Status == ReservationStatus.Approved;
+
+                        <tr data-search="@($"{item.User?.FirstName} {item.User?.Email} {item.Service?.Name}".ToLowerInvariant())">
+                            <td>
+                                <div class="fw-semibold text-white">@(item.User?.FullName ?? "-")</div>
+                                <div class="tekst-stonowany small">@(item.User?.Email ?? "")</div>
+                            </td>
+                            <td>
+                                <div>@(item.Service?.Name ?? "-")</div>
+                                <div class="tekst-stonowany small">@((item.Service?.Price ?? 0).ToString("0.00")) zł</div>
+                            </td>
+                            <td class="text-nowrap">@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <partial name="_StatusBadgePartial" model="item.Status" />
+                            </td>
+                            <td class="tekst-stonowany small">@(string.IsNullOrWhiteSpace(item.Notes) ? "-" : item.Notes)</td>
+                            <td class="text-end">
+                                <div class="akcje-wiersza">
+                                    @if (isPending)
+                                    {
+                                        <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-zatwierdz btn-sm">Zatwierdź</button>
+                                        </form>
+                                    }
+
+                                    @if (isPending || isApproved)
+                                    {
+                                        <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                data-confirm="Czy na pewno chcesz odrzucić rezerwację klienta @(item.User?.FullName) z dnia @item.Date.ToString("dd.MM.yyyy HH:mm")?">
+                                            <button type="submit" class="btn btn-usun btn-sm">Odrzuć</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                data-confirm="Czy usunąć tę rezerwację z historii?">
+                                            <button type="submit" class="btn btn-usun btn-sm">Usuń</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p id="noSearchResults" class="tekst-stonowany text-center py-3 mb-0 d-none">
+            Nie znaleziono rezerwacji pasujących do wpisanej frazy.
+        </p>
+    }
+</section>
